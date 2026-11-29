@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kabelo Rabalao — Software Engineering Student</title>
     <meta name="theme-color" content="#e6e0d4" />
+    <script>
+        // Apply the saved palette before first paint to avoid a flash.
+        try {
+            if (localStorage.getItem('theme') === 'mono') {
+                document.documentElement.setAttribute('data-theme', 'mono');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#2d2d2d');
+            }
+        } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
     <!-- Open Graph / Twitter — og:url + og:image TODO once final domain is live -->
@@ -62,6 +71,16 @@
                 </ul>
             </nav>
             <a href="Kabelo-Rabalao-CV.pdf" class="top-cv" download>Download CV</a>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Monochrome palette" title="Switch to monochrome palette">
+                <span class="theme-swatches" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="theme-toggle-label">Mono</span>
+            </button>
         </div>
     </header>
 
@@ -187,26 +206,30 @@
             <div class="project-header">
                 <div>
                     <div class="project-number">Project 01</div>
-                    <div class="project-name"><a href="https://github.com/anti00noir/nookbin-browser-extension" target="_blank" rel="noopener">NookBin</a></div>
+                    <div class="project-name"><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">NookSuite</a></div>
+                    <a class="project-repo-link" href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
                 <div class="project-tech-row">
                     <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">TypeScript</span>
                     <span class="tech-badge">Chrome Extension (MV3)</span>
+                    <span class="tech-badge">Tauri 2</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">Rust</span>
                     <span class="tech-badge">IndexedDB</span>
-                    <span class="tech-badge">Web APIs</span>
-                    <span class="tech-badge">Node Test Runner</span>
-                    <span class="tech-badge">Zero-dependency</span>
+                    <span class="tech-badge">npm Workspaces</span>
                 </div>
             </div>
             <figure class="project-media">
-                <img src="assets/nookbin-in-action.png" alt="NookBin popup open over a Gmail compose window, with a stored PDF attached to the message" width="1884" height="1005" loading="lazy">
-                <img src="assets/nookbin-popup.png" alt="NookBin popup library view showing stored PDFs with search, filters and sorting" width="931" height="1005" loading="lazy">
+                <img src="assets/nookbin-in-action.png" alt="NookBin, part of NookSuite: floating panel open over a Gmail compose window, with a stored PDF attached to the message" width="1884" height="1005" loading="lazy">
+                <img src="assets/nookbin-popup.png" alt="NookBin, part of NookSuite: library view showing stored PDFs with search, filters and sorting" width="931" height="1005" loading="lazy">
             </figure>
             <ul class="project-achievements">
-                <li>Built a Manifest V3 Chrome extension that keeps frequently used documents in the extension popup and attaches them to a page's file input directly — no re-opening the file picker.</li>
-                <li>Implemented a content script that finds the file input, injects the stored file, and fires the events upload widgets normally listen for, with a drag-and-drop simulation fallback.</li>
-                <li>Added search, PDF/image filtering, and name/size sorting in a no-build, zero-runtime-dependency popup built with ES modules.</li>
-                <li>Wrote unit tests with Node's built-in test runner and <code>fake-indexeddb</code> covering the IndexedDB storage wrapper.</li>
+                <li>Architected NookSuite as an npm-workspaces monorepo with a shared <code>@nooksuite/core</code> package and Rust <code>nooksuite-library</code> crate, so the Chrome extension and native app read and write the same on-disk library format.</li>
+                <li>Shipped NookBin, a Manifest V3 extension with a draggable, dockable floating panel opened via <code>Alt+Shift+N</code>; it stays visible in fullscreen, remembers its position, and injects stored files into page upload controls with a drag-and-drop fallback.</li>
+                <li>Added search, PDF/image filtering, and name/size sorting, plus a Rust native-messaging host for the shared library with an IndexedDB fallback and legacy migration when the host is not installed.</li>
+                <li>Built NookEdit (Tauri 2 + React/TypeScript) as a native document library with import, rename, delete, CodeMirror text/Markdown editing with preview, and export for every supported format.</li>
+                <li>Implemented a pdf.js PDF workspace with page thumbnails, rotate/reorder/duplicate/delete, AcroForm filling, and note/highlight annotations, with saves that preserve forms and outlines; covered the shared format with Node, Cargo, and headless Tauri tests.</li>
             </ul>
         </section>
 
@@ -256,5 +279,6 @@
 
     </main>
 
+    <script src="js/main.js"></script>
 </body>
 </html>

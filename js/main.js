@@ -2,6 +2,41 @@ document.documentElement.classList.add('js');
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Palette toggle — color is the default, mono is opt-in and persisted
+const themeToggle = document.getElementById('theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const root = document.documentElement;
+
+const applyTheme = (theme, persist = true) => {
+  const mono = theme === 'mono';
+  if (mono) root.setAttribute('data-theme', 'mono');
+  else root.removeAttribute('data-theme');
+
+  if (themeMeta) themeMeta.setAttribute('content', mono ? '#2d2d2d' : '#e6e0d4');
+
+  if (themeToggle) {
+    const label = themeToggle.querySelector('.theme-toggle-label');
+    const action = mono ? 'Switch to color palette' : 'Switch to monochrome palette';
+    themeToggle.setAttribute('aria-pressed', String(mono));
+    themeToggle.setAttribute('title', action);
+    if (label) label.textContent = mono ? 'Color' : 'Mono';
+  }
+
+  if (persist) {
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+  }
+};
+
+let savedTheme = 'color';
+try { savedTheme = localStorage.getItem('theme') === 'mono' ? 'mono' : 'color'; } catch (e) {}
+applyTheme(savedTheme, false);
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'mono' ? 'color' : 'mono');
+  });
+}
+
 // Scrollspy — topbar nav ↔ bento tiles carry a data-section attribute
 const navLinks = Array.from(document.querySelectorAll('#site-nav a'));
 const spyTargets = Array.from(document.querySelectorAll('[data-section]'));
