@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kabelo Rabalao — Portfolio Concept</title>
+    <meta name="description" content="A dual-sided portfolio concept for Kabelo Rabalao: software development and indie game development." />
+    <meta name="theme-color" content="#f2efe8" />
+    <script>
+        // Apply the saved prototype theme before first paint.
+        try {
+            if (localStorage.getItem('portfolio-prototype-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e0e0e');
+            }
+        } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body data-view="home">
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="topbar">
+        <a class="brand" href="#home" title="Kabelo Rabalao — home">
+            <span class="brand-mark">//</span>
+            <span class="brand-name">RABALAO / ONLINE</span>
+        </a>
+
+        <nav class="top-nav" aria-label="Portfolio sections">
+            <a href="#software" data-nav="software"><span>01</span> SOFTWARE</a>
+            <a href="#games" data-nav="games"><span>02</span> GAME DEV</a>
+            <a href="#about" data-nav="about"><span>03</span> ABOUT</a>
+        </nav>
+
+        <div class="top-actions">
+            <span class="site-tag"><span class="diamond">◆</span> OPEN TO WORK</span>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode">DARK</button>
+        </div>
+    </header>
+
+    <!-- ================= WORKSPACE ================= -->
+    <main class="workspace">
+        <aside class="panel profile-panel" aria-label="Profile">
+            <div class="panel-head">
+                <span>01 / PROFILE.EXE</span>
+                <span class="panel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+
+            <div class="profile-body">
+                <h1 class="profile-name">Kabelo<br />Rabalao</h1>
+                <p class="profile-role">Software developer</p>
+                <p class="profile-sub">Indie game developer on the side.</p>
+
+                <div class="mode-toggle" role="group" aria-label="Profile model display">
+                    <button class="mode-btn" data-mode="model" type="button" aria-pressed="false">MODEL</button>
+                    <button class="mode-btn is-active" data-mode="wire" type="button" aria-pressed="true">WIREFRAME</button>
+                </div>
+
+                <div class="model-art" data-model-mode="wire">
+                    <svg class="torus" viewBox="0 0 240 180" role="img" aria-label="Abstract wireframe torus model">
+                        <defs>
+                            <radialGradient id="torusFill" cx="42%" cy="38%" r="70%">
+                                <stop offset="0%" stop-color="currentColor" stop-opacity=".28" />
+                                <stop offset="55%" stop-color="currentColor" stop-opacity=".10" />
+                                <stop offset="100%" stop-color="currentColor" stop-opacity=".02" />
+                            </radialGradient>
+                        </defs>
+                        <g class="torus-model">
+                            <path d="M42 92a78 42 0 1 0 156 0a78 42 0 1 0-156 0zm48 0a30 16 0 1 0 60 0a30 16 0 1 0-60 0z" fill="url(#torusFill)" fill-rule="evenodd" stroke="currentColor" stroke-width=".7" />
+                            <ellipse cx="120" cy="92" rx="78" ry="42" fill="none" stroke="currentColor" stroke-width=".7" />
+                            <ellipse cx="120" cy="92" rx="30" ry="16" fill="none" stroke="currentColor" stroke-width=".7" />
+                        </g>
+                        <g class="torus-wire" fill="none" stroke="currentColor" stroke-width=".6" opacity=".82">
+                            <ellipse cx="120" cy="92" rx="78" ry="42" />
+                            <ellipse cx="120" cy="92" rx="66" ry="35" />
+                            <ellipse cx="120" cy="92" rx="52" ry="28" />
+                            <ellipse cx="120" cy="92" rx="38" ry="20" />
+                            <ellipse cx="120" cy="92" rx="24" ry="13" />
+                            <ellipse cx="120" cy="92" rx="78" ry="20" transform="rotate(30 120 92)" />
+                            <ellipse cx="120" cy="92" rx="78" ry="20" transform="rotate(-30 120 92)" />
+                            <ellipse cx="120" cy="92" rx="78" ry="20" transform="rotate(60 120 92)" />
+                            <ellipse cx="120" cy="92" rx="78" ry="20" transform="rotate(-60 120 92)" />
+                            <ellipse cx="120" cy="92" rx="78" ry="20" transform="rotate(90 120 92)" />
+                            <path d="M42 92h156M120 50v84" opacity=".4" />
+                        </g>
+                    </svg>
+                </div>
+                <p class="model-caption">PROFILE_MODEL / 01</p>
+
+                <div class="file-notes">
+                    <div class="file-notes-head"><span>FILE_NOTES</span><span>//</span></div>
+                    <p>Useful tools by day.<br />Strange little worlds after hours.</p>
+                </div>
+
+                <div class="profile-foot">
+                    <span>PROFILE.EXE / 01</span>
+                    <span>JHB / ZA</span>
+                </div>
+            </div>
+        </aside>
+
+        <section class="panel content-panel" aria-live="polite">
+            <div class="panel-head" id="content-head">
+                <span id="content-file">00 / HOME.EXE</span>
+                <span class="panel-status" id="panel-status">SESSION ACTIVE</span>
+            </div>
+
+            <div class="views">
+
+                <!-- ================= HOME ================= -->
+                <section class="view view-home" data-view="home">
+                    <div class="home-grid">
+                        <div class="home-meta">
+                            <span>PORTFOLIO CONCEPT / 00_HOME</span>
+                            <span>SESSION ACTIVE</span>
+                        </div>
+
+                        <div class="home-stage">
+                            <svg class="wire-head" viewBox="0 0 800 800" aria-hidden="true">
+                                <defs>
+                                    <clipPath id="headClip">
+                                        <path d="M400 92C306 92 260 160 260 250c0 56 22 108 62 142v44c0 30 22 52 52 62v53h52v-53c30-10 52-32 52-62v-44c40-34 62-86 62-142 0-90-46-158-140-158Z" />
+                                    </clipPath>
+                                    <pattern id="headGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                                        <path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-width=".45" opacity=".45" />
+                                    </pattern>
+                                    <radialGradient id="headFade" cx="50%" cy="44%" r="58%">
+                                        <stop offset="0%" stop-color="currentColor" stop-opacity=".95" />
+                                        <stop offset="68%" stop-color="currentColor" stop-opacity=".42" />
+                                        <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                                    </radialGradient>
+                                    <mask id="headMask"><rect width="800" height="800" fill="url(#headFade)" /></mask>
+                                </defs>
+
+                                <g mask="url(#headMask)">
+                                    <circle cx="400" cy="340" r="286" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 9" opacity=".35" />
+                                    <path d="M400 92C306 92 260 160 260 250c0 56 22 108 62 142v44c0 30 22 52 52 62v53h52v-53c30-10 52-32 52-62v-44c40-34 62-86 62-142 0-90-46-158-140-158Z" fill="none" stroke="currentColor" stroke-width=".8" />
+                                    <rect x="240" y="80" width="320" height="500" fill="url(#headGrid)" clip-path="url(#headClip)" />
+
+                                    <g fill="none" stroke="currentColor" stroke-width=".85">
+                                        <ellipse cx="338" cy="282" rx="44" ry="25" />
+                                        <ellipse cx="462" cy="282" rx="44" ry="25" />
+                                        <ellipse cx="338" cy="282" rx="21" ry="12" />
+                                        <ellipse cx="462" cy="282" rx="21" ry="12" />
+                                        <path d="M400 304v48l-19 21h38" />
+                                        <path d="M354 412c28 15 64 15 92 0" />
+                                        <path d="M328 352c22 11 48 11 70 0M472 352c-22 11-48 11-70 0" />
+                                    </g>
+
+                                    <path d="M250 548c0 68 56 106 150 106s150-38 150-106" fill="none" stroke="currentColor" stroke-width=".7" />
+                                    <path d="M302 622v78M498 622v78" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6" />
+
+                                    <g fill="none" stroke="currentColor" stroke-width=".7" opacity=".7">
+                                        <path d="M254 506c-42-18-72-6-76 24-4 26 21 43 49 35l18 29c10 15 34 9 34-11v-70" />
+                                        <path d="M546 506c42-18 72-6 76 24 4 26-21 43-49 35l-18 29c-10 15-34 9-34-11v-70" />
+                                        <path d="M190 514l40 11M190 532l44 5M610 514l-40 11M610 532l-44 5" />
+                                    </g>
+                                </g>
+
+                                <g stroke="currentColor" stroke-width=".55" opacity=".3">
+                                    <line x1="400" y1="34" x2="400" y2="766" />
+                                    <line x1="74" y1="340" x2="726" y2="340" />
+                                    <circle cx="400" cy="340" r="326" fill="none" stroke-dasharray="1 10" />
+                                </g>
+                                <g fill="currentColor" font-family="'Space Mono', monospace" font-size="9" letter-spacing="2" opacity=".55">
+                                    <text x="34" y="54">SYS / 00</text>
+                                    <text x="648" y="54">SIGNAL / LOCKED</text>
+                                    <text x="34" y="758">JHB / ZA</text>
+                                    <text x="636" y="758">PORTFOLIO / 2026</text>
+                                </g>
+                            </svg>
+
+                            <div class="home-copy">
+                                <p class="home-kicker">SOFTWARE / GAME DEV</p>
+                                <h2>Kabelo Rabalao</h2>
+                                <p class="home-sub">Software developer. Indie game developer on the side.</p>
+                                <div class="home-actions">
+                                    <a class="btn btn-solid" href="#software">ENTER SOFTWARE</a>
+                                    <a class="btn" href="#games">ENTER GAMES</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="home-meta">
+                            <span>JHB / ZA</span>
+                            <span>SELECT A PORTFOLIO SECTION</span>
+                            <span>00 / HOME</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= SOFTWARE ================= -->
+                <section class="view" data-view="software" hidden>
+                    <div class="view-head">
+                        <p class="view-kicker">// SOFTWARE / SELECTED WORK</p>
+                        <h2 class="view-title">Software<br />projects.</h2>
+                        <p class="view-intro">Tools for making the daily build a little less annoying — and the next step easier.</p>
+                    </div>
+
+                    <div class="project-grid">
+                        <article class="project-card">
+                            <div class="project-art project-art--shot">
+                                <figure class="project-shot">
+                                    <img src="../assets/nookbin-popup.png" alt="NookBin floating library panel listing saved PDF files" loading="lazy" />
+                                    <figcaption>
+                                        <span>NOOKBIN / CHROME PANEL</span>
+                                        <span>02 FILES</span>
+                                    </figcaption>
+                                </figure>
+                                <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+                                <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+                                <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+                                <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-top"><span>PROJECT_01</span><span>TOOL</span></div>
+                                <h3 class="project-name"><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">NookSuite</a></h3>
+                                <p class="project-desc">A local-first document toolkit: a floating Chrome panel that reuses files in upload forms, and a native editor for text, Markdown and PDFs.</p>
+                                <div class="project-tags"><span>CHROME MV3</span><span>TAURI 2</span><span>RUST</span></div>
+                                <div class="project-links">
+                                    <a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">VIEW PROJECT ↗</a>
+                                    <a href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-art">
+                                <svg viewBox="0 0 360 220" role="img" aria-label="Fandom TUI terminal wireframe">
+                                    <g fill="none" stroke="currentColor" stroke-width=".8">
+                                        <rect x="18" y="18" width="324" height="184" />
+                                        <line x1="18" y1="44" x2="342" y2="44" />
+                                        <circle cx="30" cy="31" r="2.5" />
+                                        <circle cx="40" cy="31" r="2.5" />
+                                        <circle cx="50" cy="31" r="2.5" />
+                                    </g>
+                                    <g fill="currentColor" font-family="'Space Mono', monospace" font-size="8" letter-spacing=".4" opacity=".72">
+                                        <text x="32" y="66">$ fandom</text>
+                                        <text x="32" y="88">? wiki: hollowknight.fandom.com</text>
+                                        <text x="32" y="110">&gt; search: pale king</text>
+                                        <text x="32" y="134">  Pale King</text>
+                                        <text x="32" y="154">  The White Palace</text>
+                                        <text x="32" y="174">  Kingsoul</text>
+                                        <rect x="32" y="188" width="8" height="10" fill="currentColor" opacity=".65" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-top"><span>PROJECT_02</span><span>CLI</span></div>
+                                <h3 class="project-name">Fandom TUI</h3>
+                                <p class="project-desc">A keyboard-driven terminal browser for any Fandom wiki. Search, read and scroll without leaving the shell.</p>
+                                <div class="project-tags"><span>JAVA</span><span>LANTERNA</span><span>MEDIAWIKI API</span></div>
+                                <div class="project-links">
+                                    <a href="https://github.com/anti00noir/java-fandom-tui" target="_blank" rel="noopener">SOURCE ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="view-foot">
+                        <span>INDEX / 02 PROJECTS</span>
+                        <a class="next-link" href="#games">NEXT: GAME DEV →</a>
+                    </div>
+                </section>
+
+                <!-- ================= GAMES ================= -->
+                <section class="view" data-view="games" hidden>
+                    <div class="view-head">
+                        <p class="view-kicker">// GAME DEV / AFTER HOURS</p>
+                        <h2 class="view-title">Indie<br />games.</h2>
+                        <p class="view-intro">Small, playable experiments in atmosphere, rules, and feel.</p>
+                    </div>
+
+                    <div class="project-grid">
+                        <article class="project-card">
+                            <div class="project-art">
+                                <svg viewBox="0 0 360 220" role="img" aria-label="Nether's Reach tile map wireframe">
+                                    <g fill="none" stroke="currentColor" stroke-width=".8">
+                                        <rect x="18" y="18" width="324" height="184" />
+                                    </g>
+                                    <g stroke="currentColor" stroke-width=".5" opacity=".28">
+                                        <path d="M18 60h324M18 100h324M18 140h324M18 180h324M60 18v184M100 18v184M140 18v184M180 18v184M220 18v184M260 18v184M300 18v184" />
+                                    </g>
+                                    <path d="M60 60h80v40h40v40h-40v40H60z" fill="currentColor" opacity=".08" />
+                                    <circle cx="180" cy="110" r="8" fill="currentColor" opacity=".8" />
+                                    <path d="M180 102V86m0 32v16m-16-24h-16m32 0h16" stroke="currentColor" stroke-width=".8" />
+                                    <g fill="currentColor" font-family="'Space Mono', monospace" font-size="8" letter-spacing=".5" opacity=".65">
+                                        <text x="32" y="38">NETHER'S REACH / WORLD_01</text>
+                                        <text x="264" y="194">HP 12/12</text>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-top"><span>PROJECT_01</span><span>GAME</span></div>
+                                <h3 class="project-name">Nether's Reach</h3>
+                                <p class="project-desc">A lightweight 2D RPG for the browser. Pick a class, fight monsters, level up, and explore a compact fantasy world with retro-inspired visuals.</p>
+                                <div class="project-tags"><span>GODOT</span><span>GDSCRIPT</span><span>WEB</span></div>
+                                <div class="project-links">
+                                    <a href="https://github.com/anti00noir/nethers_reach" target="_blank" rel="noopener">SOURCE ↗</a>
+                                    <a href="https://anti00noir.itch.io/" target="_blank" rel="noopener">ITCH.IO ↗</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card project-card--muted">
+                            <div class="project-art">
+                                <svg viewBox="0 0 360 220" role="img" aria-label="Next game prototype wireframe">
+                                    <g fill="none" stroke="currentColor" stroke-width=".8">
+                                        <circle cx="180" cy="110" r="62" stroke-dasharray="4 6" opacity=".65" />
+                                        <circle cx="180" cy="110" r="34" />
+                                        <path d="M180 30v160M100 110h160" opacity=".35" />
+                                        <path d="M180 62l13 26 29 4-21 20 5 29-26-14-26 14 5-29-21-20 29-4z" fill="currentColor" opacity=".08" />
+                                    </g>
+                                    <g fill="currentColor" font-family="'Space Mono', monospace" font-size="8" letter-spacing=".5" opacity=".65">
+                                        <text x="32" y="38">NEXT_BUILD / IN_THE_WORKSHOP</text>
+                                        <text x="32" y="194">SCOPE: SMALL / PLAYABLE</text>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-top"><span>PROJECT_02</span><span>WORKSHOP</span></div>
+                                <h3 class="project-name">Next experiment</h3>
+                                <p class="project-desc">A smaller build in the workshop — tighter scope, stranger rules, and a playable prototype before it grows. Currently learning game design and gameplay programming in Godot.</p>
+                                <div class="project-tags"><span>GODOT</span><span>PROTOTYPE</span><span>LEARNING</span></div>
+                                <div class="project-links">
+                                    <a href="https://github.com/anti00noir?tab=repositories" target="_blank" rel="noopener">FOLLOW ALONG ↗</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="view-foot">
+                        <span>INDEX / 02 PROJECTS</span>
+                        <a class="next-link" href="#about">NEXT: ABOUT →</a>
+                    </div>
+                </section>
+
+                <!-- ================= ABOUT ================= -->
+                <section class="view" data-view="about" hidden>
+                    <div class="view-head">
+                        <p class="view-kicker">// ABOUT / PROFILE</p>
+                        <h2 class="view-title">Hello,<br />I'm Kabelo.</h2>
+                        <p class="view-intro about-lead">I'm a software engineering student who builds tools by day and small games after hours.</p>
+                    </div>
+
+                    <div class="about-grid">
+                        <article class="about-card">
+                            <h3>HOW I WORK</h3>
+                            <p>Clear architecture, small interfaces, and tests that explain the system. I like building tools that stay useful after the demo.</p>
+                        </article>
+                        <article class="about-card">
+                            <h3>AFTER HOURS</h3>
+                            <p>I make small games in Godot and keep the scope tight enough to finish a playable build.</p>
+                        </article>
+                    </div>
+
+                    <div class="about-details">
+                        <div class="detail-row"><span>BASED_IN</span><span>Johannesburg, ZA</span></div>
+                        <div class="detail-row"><span>STUDYING</span><span>WeThinkCode_ / Software Engineering</span></div>
+                        <div class="detail-row"><span>FOCUS</span><span>Systems / tooling / games</span></div>
+                        <div class="detail-row"><span>STATUS</span><span>Open to opportunities</span></div>
+                    </div>
+
+                    <div class="about-actions">
+                        <a class="btn btn-solid" href="mailto:kabelorabalao.dev@outlook.com">EMAIL ME</a>
+                        <a class="btn" href="../Kabelo-Rabalao-CV.pdf" download>DOWNLOAD CV</a>
+                        <a class="btn" href="https://github.com/anti00noir" target="_blank" rel="noopener">GITHUB ↗</a>
+                        <a class="btn" href="https://www.linkedin.com/in/kabelo-rabalao-576933277/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+                        <a class="btn" href="https://anti00noir.itch.io/" target="_blank" rel="noopener">ITCH.IO ↗</a>
+                    </div>
+
+                    <div class="view-foot">
+                        <span>PROFILE / 03</span>
+                        <a class="next-link" href="#software">BACK TO SOFTWARE →</a>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= STATUS BAR ================= -->
+    <footer class="statusbar">
+        <span id="status-left">SYSTEM READY</span>
+        <span>KABELO RABALAO / PORTFOLIO CONCEPT</span>
+        <span id="status-view">00 / HOME</span>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
