@@ -143,6 +143,57 @@
     window.addEventListener('hashchange', onHashChange);
 
     /* --------------------------------------------------------
+       CONTACT FORM
+       -------------------------------------------------------- */
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    const CONTACT_EMAIL = 'kabelorabalao.dev@outlook.com';
+    const FORM_DEFAULT_NOTE = 'This opens your email app with the message ready to send.';
+
+    function setFormStatus(message, state) {
+        if (!formStatus) return;
+        formStatus.textContent = message;
+        if (state) {
+            formStatus.dataset.state = state;
+        } else {
+            delete formStatus.dataset.state;
+        }
+    }
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            if (!contactForm.reportValidity()) return;
+
+            const data = new FormData(contactForm);
+            const name = String(data.get('name') || '').trim();
+            const email = String(data.get('email') || '').trim();
+            const message = String(data.get('message') || '').trim();
+
+            if (!name || !email || !message) {
+                setFormStatus('Please fill in your name, email, and message.', 'error');
+                return;
+            }
+
+            const subject = 'Portfolio contact — ' + name;
+            const body = message + '\n\n—\n' + name + '\n' + email;
+            const href = 'mailto:' + CONTACT_EMAIL +
+                '?subject=' + encodeURIComponent(subject) +
+                '&body=' + encodeURIComponent(body);
+
+            window.location.href = href;
+            setFormStatus('Opening your email app — press send there to deliver the message.', 'success');
+        });
+
+        contactForm.addEventListener('input', function () {
+            if (formStatus && formStatus.dataset.state) {
+                setFormStatus(FORM_DEFAULT_NOTE, null);
+            }
+        });
+    }
+
+    /* --------------------------------------------------------
        STATUS BAR CLOCK/STATE
        -------------------------------------------------------- */
     if (statusLeft) {
