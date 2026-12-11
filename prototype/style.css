@@ -270,14 +270,6 @@ body[data-view="home"] #content-head{ display:none; }
   background-image:radial-gradient(circle, var(--dot) 1px, transparent 1.2px);
   background-size:14px 14px;
 }
-.model-art svg{
-  display:block;
-  width:100%;
-  height:auto;
-  color:var(--ink);
-}
-.model-art .torus-model{ display:none; }
-.model-art[data-model-mode="model"] .torus{ display:none; }
 .profile-model{
   display:none;
   width:100%;
@@ -287,7 +279,16 @@ body[data-view="home"] #content-head{ display:none; }
   --progress-bar-color:var(--accent);
 }
 .profile-model::part(default-progress-bar){ display:none; }
-.model-art[data-model-mode="model"] .profile-model{ display:block; }
+.model-art[data-model-mode="model"] .profile-model--solid{ display:block; }
+.model-art[data-model-mode="wire"] .profile-model--wire{ display:block; }
+.model-art[data-model-mode="wire"]{
+  /* The wireframe reads best as a technical render sheet in both themes. */
+  background-color:#f2efe8;
+  background-image:radial-gradient(circle, rgba(22,22,22,.16) 1px, transparent 1.2px);
+}
+.profile-model--wire{
+  filter:grayscale(1) contrast(1.15);
+}
 .model-caption{
   margin:6px 0 14px;
   text-align:center;
@@ -389,6 +390,45 @@ body[data-view="home"] #content-head{ display:none; }
   transform:translateY(-2px);
 }
 .project-card--muted{ border-style:dashed; }
+.project-card--wide{ grid-column:1 / -1; }
+@media (min-width:761px){
+  .project-card--wide{
+    display:grid;
+    grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items:stretch;
+  }
+  .project-card--wide .project-art{
+    aspect-ratio:auto;
+    border-bottom:0;
+    border-right:1px solid var(--line);
+  }
+  .project-card--wide .project-body{ padding:20px 22px 18px; }
+  .project-card--wide .project-desc{ max-width:62ch; }
+}
+.suite-parts{
+  display:grid;
+  margin:2px 0 14px;
+  border-top:1px solid var(--line-soft);
+}
+.suite-part{
+  display:grid;
+  grid-template-columns:74px minmax(0, 1fr);
+  gap:10px;
+  padding:8px 0;
+  border-bottom:1px solid var(--line-soft);
+  font-size:11.5px;
+  line-height:1.45;
+  color:var(--muted);
+}
+.suite-part b{
+  padding-top:2px;
+  font-family:var(--f-mono);
+  font-size:8px;
+  font-weight:400;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink);
+}
 .project-art{
   display:grid;
   place-items:center;

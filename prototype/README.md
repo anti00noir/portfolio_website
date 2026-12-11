@@ -18,13 +18,14 @@ Then visit <http://localhost:8000/prototype/>.
 - Landing page built around the low-poly avatar, with a button on each hand: Software and Game Dev.
 - Three views: `01 SOFTWARE`, `02 GAME DEV`, `03 ABOUT`, plus a home view.
 - Light and dark themes, persisted in `localStorage`.
-- Profile panel with a MODEL / WIREFRAME toggle: MODEL shows `assets/mera.glb` in an interactive `<model-viewer>` (auto-rotate, drag to orbit), WIREFRAME shows the original torus sketch.
+- Custom wireframe-avatar favicon at `assets/favicon.svg`.
+- Profile panel with a MODEL / WIREFRAME toggle: MODEL shows `assets/mera.glb` in an interactive `<model-viewer>` (auto-rotate, drag to orbit); WIREFRAME swaps in `assets/mera-wire.glb`, the same avatar as edge geometry, on a light render viewport.
 - About view with a contact form that prepares an email to `kabelorabalao.dev@outlook.com`.
-- Real project content: NookSuite, Fandom TUI, Nether's Reach, and the next game experiment.
+- Real project content: NookSuite (with NookBin and NookEdit called out), Nether's Reach, and the next game experiment.
 
 ## Notes
 
-- `assets/mera.glb` is the supplied full-body avatar, resized to 512px textures and converted to WebP (3 MB → 248 KB). `model-viewer` loads from the Google CDN; the model itself is local.
-- NookBin screenshots are used for the NookSuite card for now; NookEdit shots can be added later.
+- `assets/mera.glb` is the supplied full-body avatar, resized to 512px textures and converted to WebP (3 MB → 248 KB). The wireframe `assets/mera-wire.glb` is the supplied edge-converted model, also resized and converted (6.2 MB → 250 KB). `model-viewer` loads from the Google CDN; both models are local.
+- NookBin uses its real screenshots; NookEdit uses an editor wireframe illustration until desktop shots are available.
 - The NookSuite title links to the live site, with the repository linked separately on the card.
 - The contact form uses `mailto:` because the site is static, so it opens the visitor's email app with the message ready to send. Swap in a form endpoint such as Formspree or FormSubmit if direct inbox delivery is needed.

@@ -33,7 +33,7 @@
     const modelCaption = document.querySelector('.model-caption');
     const MODEL_CAPTIONS = {
         model: 'MERA / PROFILE_MODEL',
-        wire: 'TORUS / WIREFRAME'
+        wire: 'MERA / WIREFRAME'
     };
 
     /* --------------------------------------------------------
@@ -79,25 +79,36 @@
     /* --------------------------------------------------------
        MODEL / WIREFRAME TOGGLE
        -------------------------------------------------------- */
-    const profileModel = document.querySelector('.profile-model');
+    const profileModels = {
+        model: document.querySelector('.profile-model--solid'),
+        wire: document.querySelector('.profile-model--wire')
+    };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function syncModelRotation(mode) {
-        if (!profileModel) return;
-        if (mode === 'model' && !reducedMotion.matches) {
-            profileModel.setAttribute('auto-rotate', '');
-        } else {
-            profileModel.removeAttribute('auto-rotate');
-        }
+        Object.keys(profileModels).forEach(function (key) {
+            const el = profileModels[key];
+            if (!el) return;
+            if (key === mode && !reducedMotion.matches) {
+                el.setAttribute('auto-rotate', '');
+            } else {
+                el.removeAttribute('auto-rotate');
+            }
+        });
     }
 
-    if (profileModel && reducedMotion.matches) {
-        profileModel.removeAttribute('auto-rotate');
+    if (reducedMotion.matches) {
+        Object.keys(profileModels).forEach(function (key) {
+            const el = profileModels[key];
+            if (el) el.removeAttribute('auto-rotate');
+        });
     }
 
     reducedMotion.addEventListener('change', function () {
         syncModelRotation(modelArt ? modelArt.getAttribute('data-model-mode') : 'model');
     });
+
+    syncModelRotation(modelArt ? modelArt.getAttribute('data-model-mode') : 'model');
 
     modeButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
