@@ -16,9 +16,11 @@ Then visit <http://localhost:8000/prototype/>.
 
 - HUD/terminal shell with shared profile panel and status bars.
 - Landing page built around the low-poly avatar, with a button on each hand: Software and Game Dev.
+- Direct contact icons on the landing page: email, GitHub, LinkedIn and itch.io.
 - Three views: `01 SOFTWARE`, `02 GAME DEV`, `03 ABOUT`, plus a home view.
 - Light and dark themes, persisted in `localStorage`.
 - Custom wireframe-avatar favicon at `assets/favicon.svg`.
+- About view lists programming languages, engineering skills and tools alongside the profile details.
 - Profile panel with a MODEL / WIREFRAME toggle: MODEL shows `assets/mera.glb` in an interactive `<model-viewer>` (auto-rotate, drag to orbit); WIREFRAME swaps in `assets/mera-wire.glb`, the same avatar as edge geometry, on a light render viewport.
 - About view with a contact form that prepares an email to `kabelorabalao.dev@outlook.com`.
 - Real project content: NookSuite (with NookBin and NookEdit called out), Nether's Reach, and the next game experiment.
