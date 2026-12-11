@@ -19,8 +19,10 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="style.css" />
 </head>
 <body data-view="home">
@@ -58,11 +60,12 @@
                 <p class="profile-sub">Indie game developer on the side.</p>
 
                 <div class="mode-toggle" role="group" aria-label="Profile model display">
-                    <button class="mode-btn" data-mode="model" type="button" aria-pressed="false">MODEL</button>
-                    <button class="mode-btn is-active" data-mode="wire" type="button" aria-pressed="true">WIREFRAME</button>
+                    <button class="mode-btn is-active" data-mode="model" type="button" aria-pressed="true">MODEL</button>
+                    <button class="mode-btn" data-mode="wire" type="button" aria-pressed="false">WIREFRAME</button>
                 </div>
 
-                <div class="model-art" data-model-mode="wire">
+                <div class="model-art" data-model-mode="model">
+                    <model-viewer class="profile-model" src="assets/mera.glb" alt="MeRa, a 3D Mii avatar" camera-controls auto-rotate auto-rotate-delay="2000" rotation-per-second="8deg" camera-orbit="0deg 82deg 82%" shadow-intensity="0.45" exposure="1.05" environment-image="neutral" interaction-prompt="none" loading="lazy"></model-viewer>
                     <svg class="torus" viewBox="0 0 240 180" role="img" aria-label="Abstract wireframe torus model">
                         <defs>
                             <radialGradient id="torusFill" cx="42%" cy="38%" r="70%">
@@ -91,7 +94,7 @@
                         </g>
                     </svg>
                 </div>
-                <p class="model-caption">PROFILE_MODEL / 01</p>
+                <p class="model-caption">MERA / PROFILE_MODEL</p>
 
                 <div class="file-notes">
                     <div class="file-notes-head"><span>FILE_NOTES</span><span>//</span></div>

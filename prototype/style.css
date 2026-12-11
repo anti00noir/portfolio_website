@@ -260,6 +260,10 @@ body[data-view="home"] #content-head{ display:none; }
 .mode-btn.is-active{ background:var(--ink); color:var(--panel); }
 
 .model-art{
+  position:relative;
+  display:grid;
+  place-items:center;
+  aspect-ratio:1 / 1;
   padding:8px;
   border:1px solid var(--line-soft);
   background-color:var(--panel-alt);
@@ -273,8 +277,17 @@ body[data-view="home"] #content-head{ display:none; }
   color:var(--ink);
 }
 .model-art .torus-model{ display:none; }
-.model-art[data-model-mode="model"] .torus-model{ display:block; }
-.model-art[data-model-mode="model"] .torus-wire{ display:none; }
+.model-art[data-model-mode="model"] .torus{ display:none; }
+.profile-model{
+  display:none;
+  width:100%;
+  height:100%;
+  background:transparent;
+  --poster-color:transparent;
+  --progress-bar-color:var(--accent);
+}
+.profile-model::part(default-progress-bar){ display:none; }
+.model-art[data-model-mode="model"] .profile-model{ display:block; }
 .model-caption{
   margin:6px 0 14px;
   text-align:center;
@@ -375,7 +388,7 @@ body[data-view="home"] #content-head{ display:none; }
   border-color:var(--accent);
   transform:translateY(-2px);
 }
-.project-card--muted{ opacity:.9; }
+.project-card--muted{ border-style:dashed; }
 .project-art{
   display:grid;
   place-items:center;
@@ -786,21 +799,21 @@ body[data-view="home"] #content-head{ display:none; }
 }
 .hand-btn{
   position:absolute;
-  top:79.1%;
+  top:78.2%;
   display:grid;
   place-items:center;
-  width:clamp(64px, 15.5%, 104px);
+  width:clamp(46px, 11.4%, 62px);
   aspect-ratio:1;
-  padding:8px;
+  padding:5px;
   transform:translate(-50%, -50%);
   border:1px solid var(--line);
   border-radius:50%;
   background:var(--panel);
   color:var(--ink);
   font-family:var(--f-mono);
-  font-size:clamp(8px, 1.05vw, 11px);
+  font-size:clamp(7px, .82vw, 9px);
   line-height:1.2;
-  letter-spacing:.06em;
+  letter-spacing:.04em;
   text-align:center;
   text-decoration:none;
   text-transform:uppercase;
@@ -810,7 +823,7 @@ body[data-view="home"] #content-head{ display:none; }
 .hand-btn::after{
   content:"";
   position:absolute;
-  inset:-7px;
+  inset:-4px;
   border:1px dashed var(--line-soft);
   border-radius:50%;
   pointer-events:none;

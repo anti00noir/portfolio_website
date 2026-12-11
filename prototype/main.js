@@ -30,6 +30,11 @@
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
     const modelArt = document.querySelector('.model-art');
+    const modelCaption = document.querySelector('.model-caption');
+    const MODEL_CAPTIONS = {
+        model: 'MERA / PROFILE_MODEL',
+        wire: 'TORUS / WIREFRAME'
+    };
 
     /* --------------------------------------------------------
        THEME
@@ -74,12 +79,34 @@
     /* --------------------------------------------------------
        MODEL / WIREFRAME TOGGLE
        -------------------------------------------------------- */
+    const profileModel = document.querySelector('.profile-model');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function syncModelRotation(mode) {
+        if (!profileModel) return;
+        if (mode === 'model' && !reducedMotion.matches) {
+            profileModel.setAttribute('auto-rotate', '');
+        } else {
+            profileModel.removeAttribute('auto-rotate');
+        }
+    }
+
+    if (profileModel && reducedMotion.matches) {
+        profileModel.removeAttribute('auto-rotate');
+    }
+
+    reducedMotion.addEventListener('change', function () {
+        syncModelRotation(modelArt ? modelArt.getAttribute('data-model-mode') : 'model');
+    });
+
     modeButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
             const mode = btn.dataset.mode;
             if (!mode || !modelArt) return;
 
             modelArt.setAttribute('data-model-mode', mode);
+            if (modelCaption) modelCaption.textContent = MODEL_CAPTIONS[mode] || MODEL_CAPTIONS.model;
+            syncModelRotation(mode);
             modeButtons.forEach(function (other) {
                 const active = other === btn;
                 other.classList.toggle('is-active', active);
