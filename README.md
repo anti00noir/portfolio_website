@@ -1,16 +1,18 @@
-# Portfolio prototype — dual-side concept
+# Kabelo Rabalao — Portfolio
 
-An experimental redesign that splits the portfolio into two sides: software development and indie game development. It is isolated in `prototype/` so the live site at the repository root keeps working unchanged.
+A dual-sided portfolio for software development and indie game development. The site is static, uses a lightweight hash router, and publishes directly from the repository root through GitHub Pages.
+
+Live at <https://anti00noir.github.io/portfolio_website/>.
 
 ## Preview
 
-Serve the repository root and open `/prototype/`:
+Serve the repository root:
 
 ```sh
 python -m http.server 8000
 ```
 
-Then visit <http://localhost:8000/prototype/>.
+Then visit <http://localhost:8000/>.
 
 ## What is here
 
@@ -34,7 +36,7 @@ The form posts to `https://formsubmit.co/ajax/kabelorabalao.dev@outlook.com` (se
 2. Open the activation email sent to `kabelorabalao.dev@outlook.com` and confirm the address.
 3. Submit again to verify delivery.
 
-To use a different service, replace both `action` and `data-endpoint` in `prototype/index.html`. The form falls back to a prepared `mailto:` if the request fails.
+To use a different service, replace both `action` and `data-endpoint` in `index.html`. The form falls back to a prepared `mailto:` if the request fails.
 
 ## Notes
 
@@ -43,3 +45,4 @@ To use a different service, replace both `action` and `data-endpoint` in `protot
 - The NookSuite title links to the live site, with the repository linked separately on the card and in the case study.
 - The case study is reachable at `#nooksuite`; the top navigation keeps Software active while it is open.
 - The contact form falls back to `mailto:` when no endpoint is configured or the request fails. Without JavaScript, the form's `action` posts directly to FormSubmit.
+- Every push to `main` republishes the repository root with GitHub Pages; there is no build step.

@@ -1,10 +1,10 @@
 /* ============================================================
-   PORTFOLIO PROTOTYPE — VIEW ROUTER + HUD CONTROLS
+   PORTFOLIO — VIEW ROUTER + HUD CONTROLS
    ============================================================ */
 (function () {
     'use strict';
 
-    const THEME_KEY = 'portfolio-prototype-theme';
+    const THEME_KEY = 'portfolio-theme';
 
     const VIEWS = ['home', 'software', 'nooksuite', 'games', 'about'];
     const VIEW_META = {
