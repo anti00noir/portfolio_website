@@ -41,7 +41,8 @@
         </nav>
 
         <div class="top-actions">
-            <span class="site-tag"><span class="diamond">◆</span> OPEN TO WORK</span>
+            <a class="site-tag" href="#about"><span class="diamond">◆</span> OPEN TO WORK</a>
+            <a class="top-cv" href="../Kabelo-Rabalao-CV.pdf" download aria-label="Download Kabelo Rabalao's CV as a PDF">CV ↓</a>
             <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode">DARK</button>
         </div>
     </header>
@@ -150,113 +151,186 @@
                         <p class="view-intro">Tools for making the daily build a little less annoying — and the next step easier.</p>
                     </div>
 
-                    <div class="project-grid">
-                        <article class="project-card project-card--wide">
-                            <div class="project-art project-art--shot">
-                                <figure class="project-shot">
-                                    <img src="../assets/nookbin-popup.png" alt="NookBin floating library panel listing saved PDF files" loading="lazy" />
-                                    <figcaption>
-                                        <span>NOOKBIN / CHROME PANEL</span>
-                                        <span>02 FILES</span>
-                                    </figcaption>
-                                </figure>
-                                <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
-                                <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
-                                <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
-                                <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+                    <div class="case-feature">
+                        <div class="project-art project-art--shot">
+                            <figure class="project-shot">
+                                <img src="../assets/nookbin-in-action.png" alt="NookBin panel open beside a Gmail compose window with a saved PDF ready to attach" width="1672" height="836" loading="lazy" />
+                                <figcaption>
+                                    <span>NOOKBIN / IN-BROWSER LIBRARY</span>
+                                    <span>PANEL + UPLOAD</span>
+                                </figcaption>
+                            </figure>
+                            <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+                            <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+                            <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+                            <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-top"><span>CASE STUDY_01</span><span>LOCAL-FIRST TOOLKIT</span></div>
+                            <h3 class="project-name"><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">NookSuite</a></h3>
+                            <p class="project-desc">The files you reuse — statements, CVs, templates — are scattered across downloads and upload forms. NookSuite keeps them in one local library and puts that library one shortcut away in the browser and on the desktop. No accounts, no cloud round-trip.</p>
+                            <div class="suite-parts">
+                                <div class="suite-part"><b>NookBin</b><span>Chrome MV3 side panel that searches the library and drops files into any upload input.</span></div>
+                                <div class="suite-part"><b>NookEdit</b><span>Tauri 2 + Rust editor for text, Markdown and PDFs, writing to the same library.</span></div>
+                                <div class="suite-part"><b>One core</b><span>Shared TypeScript package and Rust crate, with a native host and IndexedDB fallback.</span></div>
                             </div>
-                            <div class="project-body">
-                                <div class="project-top"><span>PROJECT_01</span><span>TOOLKIT</span></div>
-                                <h3 class="project-name"><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">NookSuite</a></h3>
-                                <p class="project-desc">A local-first document toolkit: keep the files you reuse in one library, then reach them wherever you are typing or uploading. Two apps, one library — NookBin in the browser and NookEdit on the desktop. No accounts, no cloud round-trip.</p>
-                                <div class="suite-parts">
-                                    <div class="suite-part"><b>NookBin</b><span>Chrome MV3 side panel: save files once, search them, and drop them into any upload form.</span></div>
-                                    <div class="suite-part"><b>NookEdit</b><span>Native Tauri + Rust editor for plain text, Markdown and PDFs.</span></div>
-                                </div>
-                                <div class="project-tags"><span>CHROME MV3</span><span>TAURI 2</span><span>RUST</span></div>
-                                <div class="project-links">
-                                    <a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">VIEW PROJECT ↗</a>
-                                    <a href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a>
-                                </div>
+                            <div class="project-tags"><span>CHROME MV3</span><span>TAURI 2</span><span>RUST</span><span>REACT / TS</span></div>
+                            <div class="case-actions">
+                                <a class="btn btn-solid" href="#nooksuite">READ CASE STUDY →</a>
+                                <a class="btn" href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">LIVE SITE ↗</a>
+                                <a class="btn" href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a>
                             </div>
-                        </article>
-
-                        <article class="project-card">
-                            <div class="project-art project-art--shot">
-                                <figure class="project-shot">
-                                    <img src="../assets/nookbin-in-action.png" alt="NookBin panel open beside a Gmail compose window with a saved PDF ready to attach" loading="lazy" />
-                                    <figcaption>
-                                        <span>NOOKBIN / IN-BROWSER LIBRARY</span>
-                                        <span>PANEL + UPLOAD</span>
-                                    </figcaption>
-                                </figure>
-                                <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
-                                <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
-                                <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
-                                <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
-                            </div>
-                            <div class="project-body">
-                                <div class="project-top"><span>PROJECT_02</span><span>APP</span></div>
-                                <h3 class="project-name"><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">NookBin</a></h3>
-                                <p class="project-desc">The browser half of NookSuite. A floating library in Chrome's side panel keeps statements, CVs and templates one click away from any file input.</p>
-                                <div class="project-tags"><span>SIDE PANEL</span><span>LOCAL STORAGE</span><span>MV3</span></div>
-                                <div class="project-links">
-                                    <a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">VIEW PROJECT ↗</a>
-                                    <a href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="project-card">
-                            <div class="project-art">
-                                <svg viewBox="0 0 360 220" role="img" aria-label="NookEdit editor window wireframe">
-                                    <g fill="none" stroke="currentColor" stroke-width=".8">
-                                        <rect x="18" y="18" width="324" height="184" />
-                                        <line x1="18" y1="44" x2="342" y2="44" />
-                                        <circle cx="30" cy="31" r="2.5" />
-                                        <circle cx="40" cy="31" r="2.5" />
-                                        <circle cx="50" cy="31" r="2.5" />
-                                        <line x1="112" y1="44" x2="112" y2="182" />
-                                        <line x1="18" y1="64" x2="342" y2="64" />
-                                        <line x1="18" y1="182" x2="342" y2="182" />
-                                        <rect x="28" y="74" width="62" height="7" opacity=".55" />
-                                        <rect x="28" y="88" width="50" height="7" opacity=".4" />
-                                        <rect x="28" y="102" width="58" height="7" opacity=".4" />
-                                        <rect x="28" y="116" width="44" height="7" opacity=".4" />
-                                        <rect x="28" y="136" width="58" height="7" opacity=".4" />
-                                        <rect x="124" y="74" width="150" height="9" />
-                                        <rect x="124" y="98" width="196" height="6" opacity=".55" />
-                                        <rect x="124" y="112" width="188" height="6" opacity=".55" />
-                                        <rect x="124" y="126" width="200" height="6" opacity=".55" />
-                                        <rect x="124" y="140" width="170" height="6" opacity=".55" />
-                                        <rect x="124" y="154" width="196" height="6" opacity=".55" />
-                                        <rect x="124" y="168" width="120" height="6" opacity=".55" />
-                                    </g>
-                                    <g fill="currentColor" font-family="'Space Mono', monospace" font-size="6.5" letter-spacing=".4" opacity=".7">
-                                        <text x="28" y="58">FILES</text>
-                                        <text x="124" y="58">DRAFT.MD / MARKDOWN</text>
-                                        <text x="310" y="58">LOCAL</text>
-                                        <text x="28" y="195">2 FILES</text>
-                                        <text x="318" y="195">READY</text>
-                                    </g>
-                                </svg>
-                            </div>
-                            <div class="project-body">
-                                <div class="project-top"><span>PROJECT_03</span><span>APP</span></div>
-                                <h3 class="project-name"><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">NookEdit</a></h3>
-                                <p class="project-desc">The desktop half. A native editor for plain text, Markdown and PDFs — small footprint, local files, and it opens in a second.</p>
-                                <div class="project-tags"><span>TAURI 2</span><span>RUST</span><span>MARKDOWN</span></div>
-                                <div class="project-links">
-                                    <a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">VIEW PROJECT ↗</a>
-                                    <a href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a>
-                                </div>
-                            </div>
-                        </article>
+                        </div>
                     </div>
 
+                    <section class="module-list" aria-labelledby="suite-modules-title">
+                        <div class="module-head"><span id="suite-modules-title">SUITE MODULES</span><span>02 APPS / 01 LIBRARY</span></div>
+                        <div class="module-row">
+                            <b>NookBin</b>
+                            <span class="module-meta">BROWSER · MV3</span>
+                            <span class="module-desc">Floating library, search and filters, upload injection with a drag-and-drop fallback.</span>
+                            <a href="#nooksuite">DETAILS →</a>
+                        </div>
+                        <div class="module-row">
+                            <b>NookEdit</b>
+                            <span class="module-meta">DESKTOP · TAURI 2</span>
+                            <span class="module-desc">Native document library, CodeMirror editing, PDF workspace with forms and annotations.</span>
+                            <a href="#nooksuite">DETAILS →</a>
+                        </div>
+                    </section>
+
                     <div class="view-foot">
-                        <span>INDEX / 03 PROJECTS</span>
+                        <span>INDEX / 01 CASE STUDY</span>
                         <a class="next-link" href="#games">NEXT: GAME DEV →</a>
+                    </div>
+                </section>
+
+                <!-- ================= NOOKSUITE CASE STUDY ================= -->
+                <section class="view view-case" data-view="nooksuite" hidden>
+                    <div class="view-head case-head">
+                        <p class="view-kicker">// SOFTWARE / CASE STUDY_01</p>
+                        <div class="case-title-row">
+                            <h2 class="view-title">One library.<br />Two apps.</h2>
+                            <span class="case-badge">NOOKSUITE / LIVE</span>
+                        </div>
+                        <p class="view-intro">NookSuite is a local-first document toolkit built around a single idea: the files you reuse should be available wherever you are typing, without uploading them to another account. NookBin handles the browser; NookEdit handles the desktop; both read and write the same library.</p>
+
+                        <div class="case-meta">
+                            <div><span>ROLE</span><b>Solo developer</b></div>
+                            <div><span>BUILT WITH</span><b>Chrome MV3 · Tauri 2 · Rust · React/TS</b></div>
+                            <div><span>STATUS</span><b>NookBin shipped · suite active</b></div>
+                            <div><span>LINKS</span><b><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">LIVE SITE ↗</a> / <a href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a></b></div>
+                        </div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-label">01 / THE PROBLEM</div>
+                        <div class="case-copy">
+                            <p>Applying for a job or sending a document usually means finding the same PDF, uploading it again, and hoping the site accepts it. The files end up duplicated across downloads, cloud drives and email threads — and the tools that promise to fix it want an account and a round-trip through someone else's server.</p>
+                            <p>NookSuite takes the opposite route: one library on the machine, and two apps that can reach it from where the work actually happens.</p>
+                        </div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-label">02 / THE SHAPE</div>
+                        <div class="case-copy">
+                            <p>Both apps sit on a shared format rather than a shared backend. A TypeScript <code>@nooksuite/core</code> package and a Rust <code>nooksuite-library</code> crate implement the same model, so the Chrome extension and the Tauri app can read and write identical libraries.</p>
+
+                            <div class="arch-wrap">
+                                <div class="arch-flow">
+                                    <div class="arch-node">
+                                        <span>BROWSER / CHROME MV3</span>
+                                        <b>NookBin</b>
+                                        <small>Side panel · content script · upload injection</small>
+                                    </div>
+                                    <div class="arch-connector">
+                                        <span>native messaging host</span>
+                                        <i aria-hidden="true">▼</i>
+                                        <span class="fallback">IndexedDB fallback</span>
+                                    </div>
+                                    <div class="arch-node arch-node--core">
+                                        <span>SHARED FORMAT</span>
+                                        <b>One library</b>
+                                        <small>@nooksuite/core · nooksuite-library (Rust)</small>
+                                    </div>
+                                    <div class="arch-connector">
+                                        <span>direct filesystem</span>
+                                        <i aria-hidden="true">▲</i>
+                                    </div>
+                                    <div class="arch-node">
+                                        <span>DESKTOP / TAURI 2</span>
+                                        <b>NookEdit</b>
+                                        <small>Rust shell · React/TS · pdf.js</small>
+                                    </div>
+                                </div>
+                                <div class="arch-notes">
+                                    <h3>WHAT SHIPS WHERE</h3>
+                                    <ul>
+                                        <li>NookBin reaches the filesystem through a native-messaging host. If the host is not installed, it falls back to IndexedDB and migrates legacy data.</li>
+                                        <li>NookEdit owns the library directly through Rust, with no browser bridge in the way.</li>
+                                        <li>No server sits between the two apps. The library is the integration point.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-label">03 / HARD PARTS</div>
+                        <div class="case-copy">
+                            <div class="decision-grid">
+                                <article class="decision">
+                                    <span>01</span>
+                                    <h3>One format, two runtimes</h3>
+                                    <p>A monorepo with npm workspaces and a shared core package, plus a Rust crate for the desktop shell. Tests run in Node, Cargo, and headless Tauri so the two implementations stay honest.</p>
+                                </article>
+                                <article class="decision">
+                                    <span>02</span>
+                                    <h3>MV3 fights back</h3>
+                                    <p>Service-worker lifecycle, the side panel API, and injecting stored files into page upload controls — with a drag-and-drop fallback, remembered panel position, and a keyboard shortcut.</p>
+                                </article>
+                                <article class="decision">
+                                    <span>03</span>
+                                    <h3>PDFs without data loss</h3>
+                                    <p>A pdf.js workspace with thumbnails, reorder and rotate, AcroForm filling, and note/highlight annotations. Saving preserves forms and outlines.</p>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-label">04 / IN USE</div>
+                        <div class="case-copy">
+                            <div class="case-shots">
+                                <figure class="case-shot">
+                                    <img src="../assets/nookbin-popup.png" alt="NookBin library panel showing saved PDF files, search, filters and sorting" width="931" height="1005" loading="lazy" />
+                                    <figcaption><span>NOOKBIN / LIBRARY</span><span>SEARCH + FILTERS</span></figcaption>
+                                </figure>
+                                <figure class="case-shot">
+                                    <img src="../assets/nookbin-in-action.png" alt="NookBin panel beside a Gmail compose window with a stored PDF attached" width="1672" height="836" loading="lazy" />
+                                    <figcaption><span>NOOKBIN / UPLOAD</span><span>PANEL + ATTACH</span></figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-section">
+                        <div class="case-label">05 / RESULT</div>
+                        <div class="case-copy">
+                            <p>NookBin ships as a working browser extension, and NookEdit extends the same library natively. NookBin puts a saved file into a page's upload control; NookEdit edits and exports it; both work from one format rather than one backend.</p>
+                            <ul class="case-result">
+                                <li>Shared TypeScript and Rust implementations of one library format.</li>
+                                <li>Browser and desktop access without a server or cloud account.</li>
+                                <li>PDF editing, forms and annotations that survive a save.</li>
+                                <li>Graceful degradation when the native host is unavailable.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="case-actions case-actions--end">
+                        <a class="btn btn-solid" href="#software">← BACK TO SOFTWARE</a>
+                        <a class="btn" href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">LIVE SITE ↗</a>
+                        <a class="btn" href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a>
                     </div>
                 </section>
 
@@ -340,6 +414,32 @@
                         <p class="view-intro about-lead">I'm a software engineering student who builds tools by day and small games after hours.</p>
                     </div>
 
+                    <div class="hire-panel">
+                        <div class="hire-head">
+                            <span class="hire-status"><span class="diamond" aria-hidden="true">◆</span> OPEN TO WORK</span>
+                            <span>JOHANNESBURG, ZA · SAST / UTC+2</span>
+                        </div>
+                        <div class="hire-grid">
+                            <div class="hire-item"><span>ROLE</span><b>Software engineering internship / junior developer</b></div>
+                            <div class="hire-item"><span>AVAILABILITY</span><b>Open to opportunities</b></div>
+                            <div class="hire-item"><span>EDUCATION</span><b>WeThinkCode_ · expected 2027</b></div>
+                            <div class="hire-item"><span>FOCUS</span><b>Systems / tooling / games</b></div>
+                        </div>
+                        <div class="hire-contact">
+                            <span class="hire-email-label">EMAIL</span>
+                            <a class="hire-email" href="mailto:kabelorabalao.dev@outlook.com">kabelorabalao.dev@outlook.com</a>
+                            <button class="copy-btn" type="button" data-copy-email="kabelorabalao.dev@outlook.com" aria-label="Copy email address to clipboard">COPY</button>
+                            <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+                        </div>
+                        <div class="hire-actions">
+                            <a class="btn btn-solid" href="mailto:kabelorabalao.dev@outlook.com">EMAIL ME</a>
+                            <a class="btn" href="../Kabelo-Rabalao-CV.pdf" download>DOWNLOAD CV</a>
+                            <a class="btn" href="https://github.com/anti00noir" target="_blank" rel="noopener">GITHUB ↗</a>
+                            <a class="btn" href="https://www.linkedin.com/in/kabelo-rabalao-576933277/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+                            <a class="btn" href="https://anti00noir.itch.io/" target="_blank" rel="noopener">ITCH.IO ↗</a>
+                        </div>
+                    </div>
+
                     <div class="about-grid">
                         <article class="about-card">
                             <h3>HOW I WORK</h3>
@@ -349,13 +449,6 @@
                             <h3>AFTER HOURS</h3>
                             <p>I make small games in Godot and keep the scope tight enough to finish a playable build.</p>
                         </article>
-                    </div>
-
-                    <div class="about-details">
-                        <div class="detail-row"><span>BASED_IN</span><span>Johannesburg, ZA</span></div>
-                        <div class="detail-row"><span>STUDYING</span><span>WeThinkCode_ / Software Engineering</span></div>
-                        <div class="detail-row"><span>FOCUS</span><span>Systems / tooling / games</span></div>
-                        <div class="detail-row"><span>STATUS</span><span>Open to opportunities</span></div>
                     </div>
 
                     <div class="about-stack">
@@ -379,14 +472,6 @@
                         </div>
                     </div>
 
-                    <div class="about-actions">
-                        <a class="btn btn-solid" href="mailto:kabelorabalao.dev@outlook.com">EMAIL ME</a>
-                        <a class="btn" href="../Kabelo-Rabalao-CV.pdf" download>DOWNLOAD CV</a>
-                        <a class="btn" href="https://github.com/anti00noir" target="_blank" rel="noopener">GITHUB ↗</a>
-                        <a class="btn" href="https://www.linkedin.com/in/kabelo-rabalao-576933277/" target="_blank" rel="noopener">LINKEDIN ↗</a>
-                        <a class="btn" href="https://anti00noir.itch.io/" target="_blank" rel="noopener">ITCH.IO ↗</a>
-                    </div>
-
                     <section class="contact-block" aria-labelledby="contact-title">
                         <div class="contact-head">
                             <p class="view-kicker">// CONTACT / OPEN CHANNEL</p>
@@ -394,7 +479,11 @@
                             <p class="contact-intro">Tell me what you're building, or just say hello. I'll get back to you.</p>
                         </div>
 
-                        <form class="contact-form" id="contact-form">
+                        <form class="contact-form" id="contact-form" action="https://formsubmit.co/kabelorabalao.dev@outlook.com" method="POST" data-endpoint="https://formsubmit.co/ajax/kabelorabalao.dev@outlook.com">
+                            <input type="hidden" name="_subject" value="Portfolio contact — new message" />
+                            <input type="hidden" name="_template" value="table" />
+                            <input type="hidden" name="_captcha" value="false" />
+                            <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
                             <div class="field-row">
                                 <label class="field">
                                     <span>YOUR NAME</span>
@@ -411,9 +500,10 @@
                             </label>
                             <div class="contact-actions">
                                 <button class="btn btn-solid" type="submit">SEND MESSAGE</button>
+                                <button class="btn copy-btn" type="button" data-copy-email="kabelorabalao.dev@outlook.com">COPY EMAIL</button>
                                 <a class="btn" href="mailto:kabelorabalao.dev@outlook.com">EMAIL DIRECTLY ↗</a>
                             </div>
-                            <p class="form-note" id="form-status" role="status" aria-live="polite">This opens your email app with the message ready to send.</p>
+                            <p class="form-note" id="form-status" role="status" aria-live="polite">Send a message here, or use “email directly” to open your mail app.</p>
                         </form>
                     </section>
 

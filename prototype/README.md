@@ -17,17 +17,29 @@ Then visit <http://localhost:8000/prototype/>.
 - HUD/terminal shell with shared profile panel and status bars.
 - Landing page built around the low-poly avatar, with a button on each hand: Software and Game Dev.
 - Direct contact icons on the landing page: email, GitHub, LinkedIn and itch.io.
-- Three views: `01 SOFTWARE`, `02 GAME DEV`, `03 ABOUT`, plus a home view.
+- Four views: `01 SOFTWARE`, `01.1 NOOKSUITE` (case study), `02 GAME DEV`, `03 ABOUT`, plus a home view.
+- Download CV is available from the top bar on every view.
 - Light and dark themes, persisted in `localStorage`.
 - Custom wireframe-avatar favicon at `assets/favicon.svg`.
-- About view lists programming languages, engineering skills and tools alongside the profile details.
+- About view opens with an open-to-work snapshot (role, availability, education, location, email) and lists programming languages, engineering skills and tools alongside the profile details.
 - Profile panel with a MODEL / WIREFRAME toggle: MODEL shows `assets/mera.glb` in an interactive `<model-viewer>` (auto-rotate, drag to orbit); WIREFRAME swaps in `assets/mera-wire.glb`, the same avatar as edge geometry, on a light render viewport.
-- About view with a contact form that prepares an email to `kabelorabalao.dev@outlook.com`.
-- Real project content: NookSuite (with NookBin and NookEdit called out), Nether's Reach, and the next game experiment.
+- Contact form posts to FormSubmit for direct inbox delivery, with a `mailto:` fallback if the endpoint is unavailable. A copy-email button is available in both the contact form and the open-to-work panel.
+- Real project content: NookSuite (one case study plus NookBin and NookEdit modules), Nether's Reach, and the next game experiment.
+
+## Contact form setup
+
+The form posts to `https://formsubmit.co/ajax/kabelorabalao.dev@outlook.com` (set on the form's `data-endpoint`) and uses the same address in the form's `action` fallback. FormSubmit requires a one-time activation:
+
+1. Submit the form once from the deployed site.
+2. Open the activation email sent to `kabelorabalao.dev@outlook.com` and confirm the address.
+3. Submit again to verify delivery.
+
+To use a different service, replace both `action` and `data-endpoint` in `prototype/index.html`. The form falls back to a prepared `mailto:` if the request fails.
 
 ## Notes
 
 - `assets/mera.glb` is the supplied full-body avatar, resized to 512px textures and converted to WebP (3 MB → 248 KB). The wireframe `assets/mera-wire.glb` is the supplied edge-converted model, also resized and converted (6.2 MB → 250 KB). `model-viewer` loads from the Google CDN; both models are local.
-- NookBin uses its real screenshots; NookEdit uses an editor wireframe illustration until desktop shots are available.
-- The NookSuite title links to the live site, with the repository linked separately on the card.
-- The contact form uses `mailto:` because the site is static, so it opens the visitor's email app with the message ready to send. Swap in a form endpoint such as Formspree or FormSubmit if direct inbox delivery is needed.
+- NookBin uses its real screenshots; NookEdit is presented through a shared-library case study until desktop shots are available.
+- The NookSuite title links to the live site, with the repository linked separately on the card and in the case study.
+- The case study is reachable at `#nooksuite`; the top navigation keeps Software active while it is open.
+- The contact form falls back to `mailto:` when no endpoint is configured or the request fails. Without JavaScript, the form's `action` posts directly to FormSubmit.

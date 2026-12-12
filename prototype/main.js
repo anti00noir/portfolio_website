@@ -6,19 +6,29 @@
 
     const THEME_KEY = 'portfolio-prototype-theme';
 
-    const VIEWS = ['home', 'software', 'games', 'about'];
+    const VIEWS = ['home', 'software', 'nooksuite', 'games', 'about'];
     const VIEW_META = {
         home: '00 / HOME.EXE',
         software: '01 / SOFTWARE.EXE',
+        nooksuite: '01.1 / NOOKSUITE.CASE',
         games: '02 / GAMES.EXE',
         about: '03 / ABOUT.EXE'
     };
     const VIEW_LABEL = {
         home: '00 / HOME',
         software: '01 / SOFTWARE',
+        nooksuite: '01.1 / CASE STUDY',
         games: '02 / GAME DEV',
         about: '03 / ABOUT'
     };
+    const VIEW_TITLE = {
+        home: 'Kabelo Rabalao — Software & Indie Games',
+        software: 'Kabelo Rabalao — Software',
+        nooksuite: 'Kabelo Rabalao — NookSuite case study',
+        games: 'Kabelo Rabalao — Games',
+        about: 'Kabelo Rabalao — About'
+    };
+    const NAV_VIEW = { nooksuite: 'software' };
 
     const body = document.body;
     const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
@@ -141,8 +151,9 @@
             section.hidden = section.dataset.view !== view;
         });
 
+        const navView = NAV_VIEW[view] || view;
         navLinks.forEach(function (link) {
-            const active = link.dataset.nav === view;
+            const active = link.dataset.nav === navView;
             link.classList.toggle('is-active', active);
             if (active) {
                 link.setAttribute('aria-current', 'page');
@@ -160,15 +171,18 @@
             statusLeft.textContent = view === 'home' ? 'SYSTEM READY' : 'VIEW LOADED / ' + view.toUpperCase();
         }
 
-        document.title = view === 'home'
-            ? 'Kabelo Rabalao — Software & Indie Games'
-            : 'Kabelo Rabalao — ' + view.charAt(0).toUpperCase() + view.slice(1);
+        document.title = VIEW_TITLE[view] || VIEW_TITLE.home;
 
         if (shouldScroll) {
             const top = document.querySelector('.workspace');
             if (top) {
                 const rect = top.getBoundingClientRect();
-                if (rect.top < 0) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (rect.top < 0) {
+                    top.scrollIntoView({
+                        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+                        block: 'start'
+                    });
+                }
             }
         }
     }
@@ -186,7 +200,10 @@
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
     const CONTACT_EMAIL = 'kabelorabalao.dev@outlook.com';
-    const FORM_DEFAULT_NOTE = 'This opens your email app with the message ready to send.';
+    const FORM_ENDPOINT = contactForm ? (contactForm.dataset.endpoint || '').trim() : '';
+    const FORM_DEFAULT_NOTE = FORM_ENDPOINT
+        ? 'Send a message here, or use “email directly” to open your mail app.'
+        : 'This opens your email app with the message ready to send.';
 
     function setFormStatus(message, state) {
         if (!formStatus) return;
@@ -196,6 +213,14 @@
         } else {
             delete formStatus.dataset.state;
         }
+    }
+
+    function mailtoHref(name, email, message) {
+        const subject = 'Portfolio contact — ' + name;
+        const body = message + '\n\n—\n' + name + '\n' + email;
+        return 'mailto:' + CONTACT_EMAIL +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body);
     }
 
     if (contactForm) {
@@ -214,14 +239,55 @@
                 return;
             }
 
-            const subject = 'Portfolio contact — ' + name;
-            const body = message + '\n\n—\n' + name + '\n' + email;
-            const href = 'mailto:' + CONTACT_EMAIL +
-                '?subject=' + encodeURIComponent(subject) +
-                '&body=' + encodeURIComponent(body);
+            if (!FORM_ENDPOINT) {
+                window.location.href = mailtoHref(name, email, message);
+                setFormStatus('Opening your email app — press send there to deliver the message.', 'success');
+                return;
+            }
 
-            window.location.href = href;
-            setFormStatus('Opening your email app — press send there to deliver the message.', 'success');
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            const buttonLabel = submitButton ? submitButton.textContent : '';
+
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = 'SENDING…';
+            }
+            contactForm.setAttribute('aria-busy', 'true');
+            setFormStatus('Sending your message…', null);
+
+            fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    message: message,
+                    _replyto: email,
+                    _subject: 'Portfolio contact — ' + name,
+                    _template: 'table',
+                    _captcha: 'false',
+                    _honey: ''
+                })
+            }).then(function (response) {
+                return response.json().catch(function () { return {}; }).then(function (payload) {
+                    if (!response.ok) throw new Error(payload.message || 'Send failed');
+                    const sent = payload.success === true || payload.success === 'true';
+                    if (!sent) throw new Error(payload.message || 'Send failed');
+                    contactForm.reset();
+                    setFormStatus('Message sent. I’ll get back to you soon.', 'success');
+                });
+            }).catch(function () {
+                setFormStatus('Could not send automatically. Use “EMAIL DIRECTLY” and I’ll reply from there.', 'error');
+            }).finally(function () {
+                contactForm.removeAttribute('aria-busy');
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = buttonLabel;
+                }
+            });
         });
 
         contactForm.addEventListener('input', function () {
@@ -230,6 +296,68 @@
             }
         });
     }
+
+    /* --------------------------------------------------------
+       COPY EMAIL
+       -------------------------------------------------------- */
+    const copyStatus = document.getElementById('copy-status');
+
+    function fallbackCopy(text) {
+        return new Promise(function (resolve, reject) {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.top = '-9999px';
+            document.body.appendChild(area);
+            area.select();
+            try {
+                if (document.execCommand('copy')) {
+                    resolve();
+                } else {
+                    reject(new Error('copy-failed'));
+                }
+            } catch (error) {
+                reject(error);
+            } finally {
+                document.body.removeChild(area);
+            }
+        });
+    }
+
+    function copyEmail(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () {
+                return fallbackCopy(text);
+            });
+        }
+        return fallbackCopy(text);
+    }
+
+    document.querySelectorAll('[data-copy-email]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const email = button.getAttribute('data-copy-email') || CONTACT_EMAIL;
+            const original = button.textContent;
+
+            copyEmail(email).then(function () {
+                button.textContent = 'COPIED';
+                button.dataset.state = 'copied';
+                if (copyStatus) copyStatus.textContent = 'Email address copied to clipboard.';
+                window.setTimeout(function () {
+                    button.textContent = original;
+                    delete button.dataset.state;
+                }, 2000);
+            }).catch(function () {
+                button.textContent = 'COPY FAILED';
+                button.dataset.state = 'error';
+                if (copyStatus) copyStatus.textContent = 'Could not copy the email address.';
+                window.setTimeout(function () {
+                    button.textContent = original;
+                    delete button.dataset.state;
+                }, 2500);
+            });
+        });
+    });
 
     /* --------------------------------------------------------
        STATUS BAR CLOCK/STATE
