@@ -222,7 +222,7 @@
                         <div class="module-row">
                             <b>NookEdit</b>
                             <span class="module-meta">DESKTOP · TAURI 2</span>
-                            <span class="module-desc">Native document library, CodeMirror editing, PDF workspace with forms and annotations.</span>
+                            <span class="module-desc">Native document library, CodeMirror editing, and a PDF workspace with forms, signatures, inline line edits, search, and unified undo/redo.</span>
                             <a href="#nooksuite">DETAILS →</a>
                         </div>
                     </section>
@@ -245,8 +245,8 @@
 
                         <div class="case-meta">
                             <div><span>ROLE</span><b>Solo developer</b></div>
-                            <div><span>BUILT WITH</span><b>Chrome MV3 · Tauri 2 · Rust · React/TS</b></div>
-                            <div><span>STATUS</span><b>NookBin shipped · suite active</b></div>
+                            <div><span>BUILT WITH</span><b>Chrome MV3 · Tauri 2 · Rust · React/TS · pdf.js/pdf-lib</b></div>
+                            <div><span>STATUS</span><b>NookBin shipped · NookEdit 0.3.0</b></div>
                             <div><span>LINKS</span><b><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">LIVE SITE ↗</a> / <a href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a></b></div>
                         </div>
                     </div>
@@ -320,7 +320,7 @@
                                 <article class="decision">
                                     <span>03</span>
                                     <h3>PDFs without data loss</h3>
-                                    <p>A pdf.js workspace with thumbnails, reorder and rotate, AcroForm filling, and note/highlight annotations. Saving preserves forms and outlines.</p>
+                                    <p>A pdf.js workspace with page operations, AcroForm filling, notes, markup, ink, text boxes, and editable signatures. Unchanged plans save incrementally; page edits bake values and rebuild through pdf-lib. Read/Edit modes, inline typing, one properties bar, search, and unified undo/redo cover every edit, and flattening is export-only.</p>
                                 </article>
                             </div>
                         </div>
@@ -345,12 +345,13 @@
                     <div class="case-section">
                         <div class="case-label">05 / RESULT</div>
                         <div class="case-copy">
-                            <p>NookBin ships as a working browser extension, and NookEdit extends the same library natively. NookBin puts a saved file into a page's upload control; NookEdit edits and exports it; both work from one format rather than one backend.</p>
+                            <p>NookBin ships as a working browser extension, and NookEdit 0.3.0 extends the same library natively. NookBin puts a saved file into a page's upload control; NookEdit edits and exports it; both work from one format rather than one backend.</p>
                             <ul class="case-result">
                                 <li>Shared TypeScript and Rust implementations of one library format.</li>
                                 <li>Browser and desktop access without a server or cloud account.</li>
-                                <li>PDF editing, forms and annotations that survive a save.</li>
-                                <li>Graceful degradation when the native host is unavailable.</li>
+                                <li>PDF page operations, forms, annotations, signatures, and in-place line edits that survive a save.</li>
+                                <li>Read/Edit modes, document search, and one undo/redo stack across page, form, annotation, and text changes.</li>
+                                <li>Export-only flattening for final copies, and graceful degradation when the native host is unavailable.</li>
                             </ul>
                         </div>
                     </div>
