@@ -222,7 +222,7 @@
                         <div class="module-row">
                             <b>NookEdit</b>
                             <span class="module-meta">DESKTOP · TAURI 2</span>
-                            <span class="module-desc">Native document library, CodeMirror editing, and a PDF workspace with forms, signatures, inline line edits, search, and unified undo/redo.</span>
+                            <span class="module-desc">Native document library, CodeMirror editing, and a PDF workspace with page insert and extract, ranged merging, inline form filling, annotations, signatures, search, and unified undo/redo.</span>
                             <a href="#nooksuite">DETAILS →</a>
                         </div>
                     </section>
@@ -246,7 +246,7 @@
                         <div class="case-meta">
                             <div><span>ROLE</span><b>Solo developer</b></div>
                             <div><span>BUILT WITH</span><b>Chrome MV3 · Tauri 2 · Rust · React/TS · pdf.js/pdf-lib</b></div>
-                            <div><span>STATUS</span><b>NookBin shipped · NookEdit 0.3.0</b></div>
+                            <div><span>STATUS</span><b>NookBin shipped · NookEdit 0.4.0</b></div>
                             <div><span>LINKS</span><b><a href="https://nooksuite-website.vercel.app" target="_blank" rel="noopener">LIVE SITE ↗</a> / <a href="https://github.com/anti00noir/nooksuite" target="_blank" rel="noopener">SOURCE ↗</a></b></div>
                         </div>
                     </div>
@@ -320,7 +320,7 @@
                                 <article class="decision">
                                     <span>03</span>
                                     <h3>PDFs without data loss</h3>
-                                    <p>A pdf.js workspace with page operations, AcroForm filling, notes, markup, ink, text boxes, and editable signatures. Unchanged plans save incrementally; page edits bake values and rebuild through pdf-lib. Read/Edit modes, inline typing, one properties bar, search, and unified undo/redo cover every edit, and flattening is export-only.</p>
+                                    <p>A pdf.js workspace with page insert, extract and ranged merge, inline AcroForm filling, notes, markup, ink, text boxes, and editable signatures. Unchanged plans save incrementally; page edits bake values and rebuild through pdf-lib. Read/Edit modes, inline typing, one properties bar, search, and unified undo/redo cover every edit, and flattening is export-only.</p>
                                 </article>
                             </div>
                         </div>
@@ -339,12 +339,20 @@
                                     <figcaption><span>NOOKBIN / UPLOAD</span><span>PANEL + FILE INPUT</span></figcaption>
                                 </figure>
                                 <figure class="case-shot">
-                                    <img src="assets/nookedit-read.png" alt="NookEdit 0.3.0 showing the Services Agreement PDF in Read mode at fit width" width="1600" height="1000" loading="lazy" />
+                                    <img src="assets/nookedit-read.png" alt="NookEdit 0.4.0 showing the Services Agreement PDF in Read mode at fit width" width="1600" height="1000" loading="lazy" />
                                     <figcaption><span>NOOKEDIT / READ</span><span>PDF WORKSPACE</span></figcaption>
                                 </figure>
                                 <figure class="case-shot">
-                                    <img src="assets/nookedit-edit.png" alt="NookEdit 0.3.0 Edit mode with a PDF highlight selected, the properties bar open, and the annotations panel listing a highlight, a note and a text box" width="1600" height="1000" loading="lazy" />
+                                    <img src="assets/nookedit-edit.png" alt="NookEdit 0.4.0 Edit mode with a PDF highlight selected, the properties bar open, and the annotations panel listing a highlight, a note and a text box" width="1600" height="1000" loading="lazy" />
                                     <figcaption><span>NOOKEDIT / EDIT</span><span>HIGHLIGHT + NOTES</span></figcaption>
+                                </figure>
+                                <figure class="case-shot">
+                                    <img src="assets/nookedit-pages.png" alt="NookEdit 0.4.0 Insert pages dialog inserting page 1 of Invoice-Template.pdf after page 1 of Services-Agreement.pdf" width="1600" height="1000" loading="lazy" />
+                                    <figcaption><span>NOOKEDIT / PAGES</span><span>INSERT FROM PDF</span></figcaption>
+                                </figure>
+                                <figure class="case-shot">
+                                    <img src="assets/nookedit-forms.png" alt="NookEdit 0.4.0 Edit mode with Fill on page active on a prefilled client intake AcroForm PDF, showing text fields, a dropdown, checkboxes, radio buttons and a notes box" width="1600" height="1000" loading="lazy" />
+                                    <figcaption><span>NOOKEDIT / FORMS</span><span>INLINE FILL</span></figcaption>
                                 </figure>
                             </div>
                         </div>
@@ -353,11 +361,11 @@
                     <div class="case-section">
                         <div class="case-label">05 / RESULT</div>
                         <div class="case-copy">
-                            <p>NookBin ships as a working browser extension, and NookEdit 0.3.0 extends the same library natively. NookBin puts a saved file into a page's upload control; NookEdit edits and exports it; both work from one format rather than one backend.</p>
+                            <p>NookBin ships as a working browser extension, and NookEdit 0.4.0 extends the same library natively. NookBin puts a saved file into a page's upload control; NookEdit edits and exports it; both work from one format rather than one backend.</p>
                             <ul class="case-result">
                                 <li>Shared TypeScript and Rust implementations of one library format.</li>
                                 <li>Browser and desktop access without a server or cloud account.</li>
-                                <li>PDF page operations, forms, annotations, signatures, and in-place line edits that survive a save.</li>
+                                <li>PDF page insert, extract and ranged merge, inline AcroForm filling, annotations, signatures, and in-place line edits that survive a save.</li>
                                 <li>Read/Edit modes, document search, and one undo/redo stack across page, form, annotation, and text changes.</li>
                                 <li>Export-only flattening for final copies, and graceful degradation when the native host is unavailable.</li>
                             </ul>
