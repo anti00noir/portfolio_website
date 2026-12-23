@@ -41,7 +41,7 @@ To use a different service, replace both `action` and `data-endpoint` in `index.
 ## Notes
 
 - `assets/mera.glb` is the supplied full-body avatar, resized to 512px textures and converted to WebP (3 MB → 248 KB). The wireframe `assets/mera-wire.glb` is the supplied edge-converted model, also resized and converted (6.2 MB → 250 KB). `model-viewer` loads from the Google CDN; both models are local.
-- Case-study screenshots are six 1600×1000 assets captured from the released NookBin 0.2.1 extension and the installed NookEdit 0.4.0 desktop build against a fictional demo library (`Harbor & Pine`), including page insert, inline form filling and annotation views, with NookBin driven in a clean Edge profile over a neutral local upload page. No real documents, personal filenames, or user paths appear in them.
+- Case-study screenshots are seven 1600×1000 assets captured from the released NookBin 0.2.1 extension and the NookEdit 0.5.0 desktop build against a fictional demo library (`Harbor & Pine`), including page insert, inline form filling, annotation and redaction views, with NookBin driven in a clean Edge profile over a neutral local upload page. No real documents, personal filenames, or user paths appear in them.
 - The NookSuite title links to the live site, with the repository linked separately on the card and in the case study.
 - The case study is reachable at `#nooksuite`; the top navigation keeps Software active while it is open.
 - The contact form falls back to `mailto:` when no endpoint is configured or the request fails. Without JavaScript, the form's `action` posts directly to FormSubmit.
